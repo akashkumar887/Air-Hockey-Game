@@ -1,4 +1,12 @@
 :root {
+<<<<<<< HEAD
+=======
+	--description: "A fast-paced neon air hockey game built with Canvas 2D, featuring responsive mouse and touch controls, dynamic physics, CPU opponent AI, particle effects, sound design, and arcade-style UI. Track stats like streaks, top speed, and power hits while racing to 7 in a glowing, high-energy arena. Includes slo-mo game point moments, screen shake, and confetti victory effects for a polished arcade experience.";
+	--keywords: "air hockey, arcade game, canvas game, javascript game, neon, sports game, physics, puck, mallet, cpu ai, particle effects, confetti, sound effects, touch controls, mouse controls, responsive, html5 canvas, game ui, codepen, codepen challenge";
+	--content-language: "en";
+	--generator: "HTML5, CSS3 (Flexbox, Animations, Keyframes), JavaScript, Canvas 2D API";
+
+>>>>>>> ff74f1158e4814973876e11125a5091754497d91
 	--blue: #00d4ff;
 	--red: #ff2d55;
 	--gold: #ffc940;
@@ -12,11 +20,14 @@
 	box-sizing: border-box;
 }
 
+<<<<<<< HEAD
 html,
 body {
 	overscroll-behavior: none;
 }
 
+=======
+>>>>>>> ff74f1158e4814973876e11125a5091754497d91
 body {
 	background: var(--bg);
 	min-height: 100vh;
@@ -25,13 +36,43 @@ body {
 	justify-content: center;
 	font-family: "Orbitron", monospace;
 	overflow: hidden;
+<<<<<<< HEAD
 	user-select: none;
 }
 
+=======
+	cursor: none;
+	user-select: none;
+}
+
+html,
+body {
+	overscroll-behavior: none;
+}
+
+#arena {
+	position: relative;
+	width: 100%;
+	max-width: 760px;
+	aspect-ratio: 760 / 520;
+	margin: 0 auto;
+	touch-action: none;
+}
+
+.screen {
+	cursor: default;
+}
+
+button {
+	cursor: pointer;
+}
+
+>>>>>>> ff74f1158e4814973876e11125a5091754497d91
 /* ── Layout ── */
 #outer {
 	display: flex;
 	align-items: center;
+<<<<<<< HEAD
 	justify-content: center;
 	gap: 0;
 	width: 1060px;
@@ -55,6 +96,10 @@ body {
 
 #arena.playing #c {
 	cursor: none;
+=======
+	gap: 0;
+	width: min(100vw, 1100px);
+>>>>>>> ff74f1158e4814973876e11125a5091754497d91
 }
 
 canvas {
@@ -66,6 +111,7 @@ canvas {
 		0 20px 70px rgba(0, 0, 0, 0.8);
 }
 
+<<<<<<< HEAD
 /* ── Top HUD Controls ── */
 #hud-top {
 	position: absolute;
@@ -101,6 +147,10 @@ canvas {
 	color: #fff;
 	background: rgba(0, 212, 255, 0.16);
 	box-shadow: 0 0 14px rgba(0, 212, 255, 0.25);
+=======
+#outer {
+	justify-content: center;
+>>>>>>> ff74f1158e4814973876e11125a5091754497d91
 }
 
 /* ── Stat Panels ── */
@@ -113,6 +163,10 @@ canvas {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
+<<<<<<< HEAD
+=======
+	gap: 0;
+>>>>>>> ff74f1158e4814973876e11125a5091754497d91
 }
 
 #stat-left {
@@ -144,11 +198,14 @@ canvas {
 	text-align: center;
 	width: 100%;
 	letter-spacing: -2px;
+<<<<<<< HEAD
 	transition: transform 0.15s ease;
 }
 
 .stat-score.pop {
 	transform: scale(1.18);
+=======
+>>>>>>> ff74f1158e4814973876e11125a5091754497d91
 }
 
 .stat-divider {
@@ -171,7 +228,11 @@ canvas {
 	font-weight: 500;
 	font-size: 9px;
 	letter-spacing: 1.5px;
+<<<<<<< HEAD
 	color: rgba(255, 255, 255, 0.35);
+=======
+	color: rgba(255, 255, 255, 0.3);
+>>>>>>> ff74f1158e4814973876e11125a5091754497d91
 	text-transform: uppercase;
 }
 
@@ -179,7 +240,11 @@ canvas {
 	font-family: "Orbitron", monospace;
 	font-weight: 700;
 	font-size: 12px;
+<<<<<<< HEAD
 	color: rgba(255, 255, 255, 0.8);
+=======
+	color: rgba(255, 255, 255, 0.75);
+>>>>>>> ff74f1158e4814973876e11125a5091754497d91
 }
 
 .stat-footer {
@@ -187,7 +252,11 @@ canvas {
 	font-weight: 500;
 	font-size: 9px;
 	letter-spacing: 2px;
+<<<<<<< HEAD
 	color: rgba(255, 255, 255, 0.25);
+=======
+	color: rgba(255, 255, 255, 0.2);
+>>>>>>> ff74f1158e4814973876e11125a5091754497d91
 	text-align: center;
 	text-transform: uppercase;
 	margin-top: 2px;
@@ -200,7 +269,10 @@ canvas {
 	pointer-events: none;
 	border-radius: 18px;
 	overflow: hidden;
+<<<<<<< HEAD
 	z-index: 10;
+=======
+>>>>>>> ff74f1158e4814973876e11125a5091754497d91
 }
 
 .screen {
@@ -211,11 +283,18 @@ canvas {
 	justify-content: center;
 	opacity: 0;
 	pointer-events: none;
+<<<<<<< HEAD
 	transition: opacity 0.3s ease;
 	background: rgba(4, 6, 10, 0.72);
 	backdrop-filter: blur(8px);
 	border-radius: 18px;
 	cursor: default;
+=======
+	transition: opacity 0.4s ease;
+	background: rgba(4, 6, 10, 0.4);
+	backdrop-filter: blur(8px);
+	border-radius: 18px;
+>>>>>>> ff74f1158e4814973876e11125a5091754497d91
 }
 
 .screen.on {
@@ -223,18 +302,30 @@ canvas {
 	pointer-events: all;
 }
 
+<<<<<<< HEAD
 /* ── Ready / Title Screen ── */
 .ready-inner {
 	text-align: center;
 	padding: 20px;
+=======
+/* ── Ready ── */
+.ready-inner {
+	text-align: center;
+>>>>>>> ff74f1158e4814973876e11125a5091754497d91
 }
 
 .ready-logo {
 	font-weight: 900;
+<<<<<<< HEAD
 	font-size: 46px;
 	line-height: 0.95;
 	color: #fff;
 	letter-spacing: 2px;
+=======
+	font-size: clamp(42px, 8vw, 72px);
+	line-height: 0.9;
+	color: #fff;
+>>>>>>> ff74f1158e4814973876e11125a5091754497d91
 }
 
 .ready-logo span {
@@ -245,6 +336,7 @@ canvas {
 
 .ready-sub {
 	font-family: "Rajdhani", sans-serif;
+<<<<<<< HEAD
 	font-weight: 500;
 	font-size: 12px;
 	letter-spacing: 10px;
@@ -305,11 +397,28 @@ canvas {
 	border-color: var(--blue);
 	color: var(--blue);
 	box-shadow: 0 0 14px rgba(0, 212, 255, 0.22);
+=======
+	font-weight: 300;
+	font-size: 12px;
+	letter-spacing: 10px;
+	color: var(--gold);
+	margin-top: 6px;
+	margin-bottom: 28px;
+}
+
+.ready-prompt {
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 3px;
+	color: rgba(255, 255, 255, 0.7);
+	animation: pulse 1.4s ease-in-out infinite;
+>>>>>>> ff74f1158e4814973876e11125a5091754497d91
 }
 
 .ready-keys {
 	margin-top: 18px;
 	font-family: "Rajdhani", sans-serif;
+<<<<<<< HEAD
 	font-weight: 500;
 	font-size: 11px;
 	letter-spacing: 2px;
@@ -376,6 +485,31 @@ canvas {
 /* ── Game Over ── */
 .go-face {
 	font-size: 56px;
+=======
+	font-weight: 300;
+	font-size: 11px;
+	letter-spacing: 2px;
+	color: rgba(255, 255, 255, 0.22);
+}
+
+/* ── Game Over ── */
+.go-emoji {
+	font-size: 64px;
+	line-height: 1;
+	margin-bottom: 12px;
+	animation: emoji-bounce 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.go-face {
+	font-size: 64px;
+	line-height: 1;
+	margin-bottom: 10px;
+	animation: faceBounce 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.go-face {
+	font-size: 60px;
+>>>>>>> ff74f1158e4814973876e11125a5091754497d91
 	line-height: 1;
 	margin-bottom: 8px;
 	display: block;
@@ -387,10 +521,18 @@ canvas {
 		transform: scale(0);
 		opacity: 0;
 	}
+<<<<<<< HEAD
+=======
+
+>>>>>>> ff74f1158e4814973876e11125a5091754497d91
 	65% {
 		transform: scale(1.25);
 		opacity: 1;
 	}
+<<<<<<< HEAD
+=======
+
+>>>>>>> ff74f1158e4814973876e11125a5091754497d91
 	100% {
 		transform: scale(1);
 		opacity: 1;
@@ -402,11 +544,16 @@ canvas {
 }
 
 .go-who {
+<<<<<<< HEAD
 	font-size: 52px;
+=======
+	font-size: clamp(36px, 7vw, 64px);
+>>>>>>> ff74f1158e4814973876e11125a5091754497d91
 	font-weight: 900;
 	line-height: 1;
 }
 
+<<<<<<< HEAD
 .go-wins {
 	font-family: "Rajdhani", sans-serif;
 	font-weight: 400;
@@ -414,6 +561,21 @@ canvas {
 	letter-spacing: 10px;
 	color: rgba(255, 255, 255, 0.65);
 	margin-top: 6px;
+=======
+.go-emoji {
+	font-size: 64px;
+	margin-bottom: 10px;
+	filter: drop-shadow(0 0 14px currentColor);
+}
+
+.go-wins {
+	font-family: "Rajdhani", sans-serif;
+	font-weight: 300;
+	font-size: 18px;
+	letter-spacing: 12px;
+	color: rgba(255, 255, 255, 0.6);
+	margin-top: 3px;
+>>>>>>> ff74f1158e4814973876e11125a5091754497d91
 }
 
 .go-final {
@@ -421,9 +583,95 @@ canvas {
 	font-weight: 700;
 	color: var(--gold);
 	text-shadow: 0 0 20px var(--gold);
+<<<<<<< HEAD
 	margin: 12px 0 22px;
 }
 
 #gameover-screen.lose-state {
 	background: rgba(20, 4, 8, 0.85);
 }
+=======
+	margin: 12px 0 24px;
+}
+
+button {
+	padding: 13px 44px;
+	background: transparent;
+	border: 2px solid var(--blue);
+	color: var(--blue);
+	font-family: "Orbitron", monospace;
+	font-weight: 700;
+	font-size: 13px;
+	letter-spacing: 4px;
+	cursor: pointer;
+	clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+	transition: background 0.2s, box-shadow 0.2s, color 0.2s;
+}
+
+button:hover {
+	background: var(--blue);
+	color: #000;
+	box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+}
+
+#game-wrap {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+}
+
+#outer {
+	width: 1100px;
+	transform-origin: top center;
+}
+
+@media (max-width: 1100px) {
+	#outer {
+		transform: scale(calc(100vw / 1100));
+	}
+}
+
+@keyframes pulse {
+
+	0%,
+	100% {
+		opacity: 0.4;
+	}
+
+	50% {
+		opacity: 1;
+	}
+}
+
+.go-emoji {
+	font-size: 64px;
+	line-height: 1;
+	margin-bottom: 12px;
+	animation: emoji-bounce 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes emoji-bounce {
+	0% {
+		transform: scale(0) rotate(-20deg);
+		opacity: 0;
+	}
+
+	60% {
+		transform: scale(1.3) rotate(8deg);
+		opacity: 1;
+	}
+
+	80% {
+		transform: scale(0.9) rotate(-4deg);
+	}
+
+	100% {
+		transform: scale(1) rotate(0deg);
+		opacity: 1;
+	}
+}
+
+#gameover-screen.lose-state {
+	background: rgba(20, 4, 8, 0.9);
+}
+>>>>>>> ff74f1158e4814973876e11125a5091754497d91
