@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Air Hockey Game</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet"
+		href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&amp;family=Rajdhani:wght@300;400;500;600;700&amp;display=swap">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+	<link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+	<div id="outer">
+		<div id="stat-left" class="stat-panel">
+			<div class="stat-name" id="p1-name" style="color:#00d4ff">YOU</div>
+			<div class="stat-score" id="score-p" style="color:#00d4ff;text-shadow:0 0 20px #00d4ff">0</div>
+			<div class="stat-divider"></div>
+			<div class="stat-row"><span class="stat-label">STREAK</span><span class="stat-val"
+					id="stat-p-streak">0</span></div>
+			<div class="stat-row"><span class="stat-label">TOP SPEED</span><span class="stat-val"
+					id="stat-p-speed">0</span></div>
+			<div class="stat-row"><span class="stat-label">POWER HITS</span><span class="stat-val"
+					id="stat-p-power">0</span></div>
+			<div class="stat-divider"></div>
+			<div class="stat-footer">FIRST TO 7 WINS</div>
+		</div>
+
+		<div id="arena">
+			<canvas id="c"></canvas>
+			<div id="hud-top">
+				<button id="mute-btn" class="hud-btn" title="Toggle Sound (M)"></button>
+				<button id="pause-btn" class="hud-btn" title="Pause (P / Esc)"><i class="fa-solid fa-pause"></i></button>
+			</div>
+
+			<div id="ui">
+				<div id="ready-screen" class="screen on">
+					<div class="ready-inner">
+						<div class="ready-logo">NEON<span>AIR HOCKEY</span></div>
+						<div class="ready-sub">ARCADE EDITION</div>
+
+						<div class="menu-group">
+							<div class="menu-label">MODE</div>
+							<div class="seg-group" id="mode-select">
+								<button class="seg-btn active" data-mode="cpu">VS CPU</button>
+								<button class="seg-btn" data-mode="2p">2P LOCAL</button>
+							</div>
+						</div>
+
+						<div class="menu-group" id="diff-group">
+							<div class="menu-label">CPU DIFFICULTY</div>
+							<div class="seg-group" id="diff-select">
+								<button class="seg-btn" data-diff="easy">EASY</button>
+								<button class="seg-btn active" data-diff="medium">MEDIUM</button>
+								<button class="seg-btn" data-diff="hard">HARD</button>
+							</div>
+						</div>
+
+						<button id="btn-start" class="primary-btn">PLAY</button>
+						<div class="ready-keys" id="ready-controls-hint">
+							MOUSE / TOUCH OR WASD TO MOVE &nbsp;·&nbsp; P TO PAUSE &nbsp;·&nbsp; M FOR SOUND
+						</div>
+					</div>
+				</div>
+
+				<div id="pause-screen" class="screen">
+					<div class="go-inner">
+						<div class="go-who" style="color:#00d4ff;text-shadow:0 0 30px #00d4ff">PAUSED</div>
+						<div class="go-wins" style="margin-bottom:24px">MATCH IN PROGRESS</div>
+						<div class="btn-col">
+							<button id="btn-resume" class="primary-btn">RESUME</button>
+							<button id="btn-restart" class="secondary-btn">RESTART</button>
+							<button id="btn-menu" class="secondary-btn">MAIN MENU</button>
+						</div>
+					</div>
+				</div>
+
+				<div id="gameover-screen" class="screen">
+					<div class="go-inner">
+						<div class="go-face" id="go-face">😄</div>
+						<div class="go-who" id="go-who">YOU WIN</div>
+						<div class="go-wins" id="go-wins">GAME · SET · MATCH</div>
+						<div class="go-final" id="go-final">7 – 3</div>
+						<div class="btn-row">
+							<button id="btn-again" class="primary-btn">PLAY AGAIN</button>
+							<button id="btn-go-menu" class="secondary-btn">MENU</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div id="stat-right" class="stat-panel">
+			<div class="stat-name" id="p2-name" style="color:#ff2d55">CPU</div>
+			<div class="stat-score" id="score-cpu" style="color:#ff2d55;text-shadow:0 0 20px #ff2d55">0</div>
+			<div class="stat-divider"></div>
+			<div class="stat-row"><span class="stat-label">STREAK</span><span class="stat-val"
+					id="stat-cpu-streak">0</span></div>
+			<div class="stat-row"><span class="stat-label">TOP SPEED</span><span class="stat-val"
+					id="stat-cpu-speed">0</span></div>
+			<div class="stat-row"><span class="stat-label">POWER HITS</span><span class="stat-val"
+					id="stat-cpu-power">0</span></div>
+			<div class="stat-divider"></div>
+			<div class="stat-footer">FIRST TO 7 WINS</div>
+		</div>
+	</div>
+	<script src="./script.js"></script>
+</body>
+
+</html>
