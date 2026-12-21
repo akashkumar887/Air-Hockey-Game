@@ -7,8 +7,8 @@ let tableCanvas = null;
 
 function resizeCanvas() {
 	const dpr = Math.min(window.devicePixelRatio || 1, 2);
-	CV.width = W * dpr;
-	CV.height = H * dpr;
+	CV.width = Math.round(W * dpr);
+	CV.height = Math.round(H * dpr);
 	G.setTransform(dpr, 0, 0, dpr, 0, 0);
 
 	const scale = Math.min(window.innerWidth / 1080, window.innerHeight / 550, 1);
@@ -1045,10 +1045,24 @@ function lgrad(x0, y0, x1, y1, stops) {
 	return g;
 }
 
+function roundRectPath(ctx, x, y, w, h, r) {
+	ctx.beginPath();
+	ctx.moveTo(x + r, y);
+	ctx.lineTo(x + w - r, y);
+	ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+	ctx.lineTo(x + w, y + h - r);
+	ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+	ctx.lineTo(x + r, y + h);
+	ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+	ctx.lineTo(x, y + r);
+	ctx.quadraticCurveTo(x, y, x + r, y);
+	ctx.closePath();
+}
+
 function buildTableCache(dpr) {
 	if (!tableCanvas) tableCanvas = document.createElement("canvas");
-	tableCanvas.width = W * dpr;
-	tableCanvas.height = H * dpr;
+	tableCanvas.width = Math.round(W * dpr);
+	tableCanvas.height = Math.round(H * dpr);
 	const tg = tableCanvas.getContext("2d");
 	tg.setTransform(dpr, 0, 0, dpr, 0, 0);
 
@@ -1063,8 +1077,7 @@ function buildTableCache(dpr) {
 	tg.shadowBlur = 28;
 	tg.strokeStyle = "rgba(0,180,255,0.25)";
 	tg.lineWidth = 3;
-	tg.beginPath();
-	tg.roundRect(tx - 4, ty - 4, tw + 8, th + 8, 14);
+	roundRectPath(tg, tx - 4, ty - 4, tw + 8, th + 8, 14);
 	tg.stroke();
 	tg.restore();
 
@@ -1074,8 +1087,7 @@ function buildTableCache(dpr) {
 	surf.addColorStop(0.5, "#071422");
 	surf.addColorStop(1, "#0a1a2e");
 	tg.fillStyle = surf;
-	tg.beginPath();
-	tg.roundRect(tx, ty, tw, th, 10);
+	roundRectPath(tg, tx, ty, tw, th, 10);
 	tg.fill();
 
 	// Air holes
@@ -1533,7 +1545,8 @@ function darken(hex, amt) {
 // ── Main Loop ──
 let lastTime = performance.now();
 function loop(now = performance.now()) {
-	const dt = Math.min((now - lastTime) / 1000, 0.05);
+	requestAnimationFrame(loop);
+	const dt = Math.max(0, Math.min((now - lastTime) / 1000, 0.05));
 	lastTime = now;
 	const frameScale = dt * 60;
 	tick += frameScale;
@@ -1653,9 +1666,6 @@ function loop(now = performance.now()) {
 	}
 
 	G.restore();
-	resizeCanvas();
-updateCursorState();
-requestAnimationFrame(loop);
 }
 
 resizeCanvas();

@@ -42,7 +42,7 @@ body {
 #arena {
 	position: relative;
 	width: 760px;
-	aspect-ratio: 760 / 520;
+	height: 520px;
 	flex-shrink: 0;
 	touch-action: none;
 }
